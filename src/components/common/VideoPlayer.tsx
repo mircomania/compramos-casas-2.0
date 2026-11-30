@@ -6,6 +6,7 @@ import styles from '../../styles/modules/videoPlayer.module.css';
 
 interface VideoPlayerProps {
     title: string;
+    dataCta: string;
     poster: string;
     webm: string;
     mp4: string;
@@ -13,7 +14,7 @@ interface VideoPlayerProps {
     children?: ReactNode;
 }
 
-export const VideoPlayer = ({ title, poster, webm, mp4, className, children }: VideoPlayerProps) => {
+export const VideoPlayer = ({ title, poster, webm, mp4, className, children, dataCta }: VideoPlayerProps) => {
     const video = useRef<HTMLVideoElement>(null);
     const [started, setStarted] = useState(false);
     const [error, setError] = useState(false);
@@ -57,6 +58,7 @@ export const VideoPlayer = ({ title, poster, webm, mp4, className, children }: V
                     className={styles.play}
                     type="button"
                     onClick={play}
+                    data-cta={dataCta}
                     aria-label={`${error ? 'Reintentar' : 'Reproducir'} ${title}`}
                 >
                     <IconPlay />

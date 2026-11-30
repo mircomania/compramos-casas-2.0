@@ -6,7 +6,6 @@ export const footerMenu: NavItem[] = [
         to: '/politica-privacidad',
         label: 'Aviso de Privacidad',
         title: 'Conoce la politica de privacidad',
-        dataLink: 'footer-privacidad-link',
         type: 'route',
     },
     {
@@ -14,7 +13,6 @@ export const footerMenu: NavItem[] = [
         to: '/terminos-servicios',
         label: 'Términos y Condiciones',
         title: 'Conoce los terminos y servicios',
-        dataLink: 'footer-terminos-link',
         type: 'route',
     },
 ];

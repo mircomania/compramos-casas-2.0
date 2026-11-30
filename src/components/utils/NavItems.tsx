@@ -1,4 +1,7 @@
 import type { MouseEvent } from 'react';
+import { useLocation } from 'react-router-dom';
+
+import { getTrackingOrigin } from '../../utils/trackingOrigin';
 
 import { useNavActions } from '../../hooks/useNavActions';
 
@@ -8,13 +11,13 @@ import type { NavItem } from '../../types/navigation';
 
 interface NavItemsProps {
     item: NavItem;
-    dataLink?: string;
-    dataCta?: string;
     onAfterNavigate?: () => void;
 }
 
 export const NavItems = ({ item, onAfterNavigate }: NavItemsProps) => {
     const { handleNavigation, isAnchorActive } = useNavActions();
+    const origin = getTrackingOrigin(useLocation().pathname);
+    const dataLink = `${origin}-${item.id}-link`;
 
     const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
         handleNavigation(e, item);
@@ -32,8 +35,7 @@ export const NavItems = ({ item, onAfterNavigate }: NavItemsProps) => {
                 href={`/${item.to}`}
                 className={isAnchorActive(item) ? 'active' : ''}
                 aria-current={isAnchorActive(item) ? 'location' : undefined}
-                data-link={item.dataLink}
-                data-cta={item.dataCta}
+                data-link={dataLink}
                 {...commonProps}
             >
                 {item.label}
@@ -42,7 +44,7 @@ export const NavItems = ({ item, onAfterNavigate }: NavItemsProps) => {
     }
 
     return (
-        <SmartLink to={item.to} dataLink={item.dataLink} dataCta={item.dataCta} {...commonProps}>
+        <SmartLink to={item.to} dataLink={dataLink} {...commonProps}>
             {item.label}
         </SmartLink>
     );

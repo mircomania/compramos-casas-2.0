@@ -26,7 +26,7 @@ function ErrorPage() {
                         to="/"
                         ariaLabel="Ir a la página de inicio"
                         title="Haz clic para ir a la página de inicio"
-                        dataLink="error-home-btn"
+                        dataCta="error-home-btn"
                         className="boton-nav"
                     >
                         IR AL INICIO

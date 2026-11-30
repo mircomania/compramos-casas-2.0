@@ -1,3 +1,7 @@
+import { useLocation } from 'react-router-dom';
+
+import { getTrackingOrigin } from '../../utils/trackingOrigin';
+
 import { BurgerIcon } from '../../assets/icons/BurgerIcon';
 import logo from '../../assets/images/common/logo.svg';
 
@@ -8,6 +12,7 @@ import { NavItems } from '../utils/NavItems';
 import { BotonNav } from '../utils/BotonNav';
 
 export const BurgerMenu = () => {
+    const origin = getTrackingOrigin(useLocation().pathname);
     const { isOpen, toggleMenu, closeMenu, menuRef } = useBurgerMenu();
 
     return (
@@ -16,6 +21,7 @@ export const BurgerMenu = () => {
                 aria-expanded={isOpen}
                 aria-controls="mobile-menu"
                 onClick={toggleMenu}
+                data-cta={`${origin}-menu-btn`}
                 className={`burger-menu-container ${isOpen ? 'open' : ''}`}
                 type="button"
                 aria-label={isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
@@ -26,7 +32,7 @@ export const BurgerMenu = () => {
             <div id="mobile-menu" className={`mobile-nav-menu ${isOpen ? 'open' : ''}`}>
                 <ul>
                     <li>
-                        <BotonNav to="/" className="boton-nav" dataCta="burger-inicio-btn" onAfterNavigate={closeMenu}>
+                        <BotonNav to="/" className="boton-nav" dataCta={`${origin}-home-btn`} onAfterNavigate={closeMenu}>
                             Inicio
                         </BotonNav>
                     </li>

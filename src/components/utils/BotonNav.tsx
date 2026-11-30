@@ -27,7 +27,7 @@ export const BotonNav = ({ to, ariaLabel, className, title, children, dataCta, d
             title={title}
             aria-label={ariaLabel}
             data-cta={dataCta}
-            data-link={dataLink}
+            data-link={dataCta ? undefined : dataLink}
         >
             {children}
         </button>

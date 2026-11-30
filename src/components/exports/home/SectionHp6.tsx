@@ -6,6 +6,7 @@ import styles from '../../../styles/modules/home/home6.module.css';
 
 const offices = [
     {
+        id: 'naucalpan',
         region: 'Estado de México',
         name: 'Naucalpan de Juárez',
         address: ['Av. Primero de Mayo No. 15, Piso 12,', 'Oficina 1220, C.P. 53500,', 'Naucalpan de Juárez, Estado de México.'],
@@ -13,6 +14,7 @@ const offices = [
         hours: 'Lun - Vie: 8:30 AM - 6:30 PM',
     },
     {
+        id: 'monterrey',
         region: 'Nuevo León',
         name: 'Monterrey',
         address: ['Emilio Carranza 732, Centro,', '64000 Monterrey, N.L.'],
@@ -31,11 +33,11 @@ export const SectionHp6 = () => (
             </header>
 
             <div className={styles.offices}>
-                {offices.map(({ region, name, address, mapAddress, hours }) => {
+                {offices.map(({ id, region, name, address, mapAddress, hours }) => {
                     const destination = encodeURIComponent(mapAddress);
 
                     return (
-                        <article className={styles.office} key={name}>
+                        <article className={styles.office} key={id}>
                             <iframe
                                 src={`https://maps.google.com/maps?q=${destination}&z=15&output=embed`}
                                 title={`Mapa de la oficina de ${name}`}
@@ -50,6 +52,7 @@ export const SectionHp6 = () => (
                                 <p className={styles.hours}><IconReloj /> {hours}</p>
                                 <a
                                     className={styles.directions}
+                                    data-link={`home-maps-${id}-link`}
                                     href={`https://www.google.com/maps/dir/?api=1&destination=${destination}`}
                                     target="_blank"
                                     rel="noopener noreferrer"

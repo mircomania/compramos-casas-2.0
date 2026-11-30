@@ -4,6 +4,7 @@ import { privacyAddress, privacyContactEmail, privacyNoticePath } from '../../ut
 import { siteOrigin } from '../../utils/siteSeo';
 import { TitleSEO } from '../../utils/TitleSEO';
 
+// Definir la fecha de publicación del aviso.
 const lastUpdated: string | null = null;
 
 const sections = [
@@ -12,7 +13,7 @@ const sections = [
         title: 'Identidad y domicilio del responsable',
         content: (
             <>
-                <p>Pro Consultores, en adelante «Compramos Casas», con domicilio en {privacyAddress}, es responsable del tratamiento y protección de los datos personales recabados a través del sitio web <a href={siteOrigin + '/'}>{siteOrigin}/</a>.</p>
+                <p>Pro Consultores, en adelante «Compramos Casas», con domicilio en {privacyAddress}, es responsable del tratamiento y protección de los datos personales recabados a través del sitio web <a href={siteOrigin + '/'} data-link="privacidad-home-link">{siteOrigin}/</a>.</p>
                 <p>
                     El presente Aviso de Privacidad se emite de conformidad con la Ley Federal de Protección de Datos Personales en
                     Posesión de los Particulares y demás disposiciones aplicables en los Estados Unidos Mexicanos.
@@ -21,7 +22,7 @@ const sections = [
                     Para cualquier asunto relacionado con el tratamiento de sus datos personales, usted podrá comunicarse mediante
                     el correo electrónico:
                 </p>
-                <p><a href={'mailto:' + privacyContactEmail}>{privacyContactEmail}</a></p>
+                <p><a href={'mailto:' + privacyContactEmail} data-link="privacidad-email-link">{privacyContactEmail}</a></p>
             </>
         ),
     },
@@ -210,7 +211,7 @@ const sections = [
                     <li><strong>Oposición:</strong> oponerse al tratamiento de sus datos personales en los supuestos previstos por la legislación aplicable.</li>
                 </ul>
                 <p>Para ejercer cualquiera de estos derechos, deberá enviar una solicitud al correo electrónico:</p>
-                <p><a href={'mailto:' + privacyContactEmail}>{privacyContactEmail}</a></p>
+                <p><a href={'mailto:' + privacyContactEmail} data-link="privacidad-email-link">{privacyContactEmail}</a></p>
                 <p>Se recomienda indicar en el asunto del correo: «Solicitud de Derechos ARCO».</p>
                 <p>La solicitud deberá incluir:</p>
                 <ul>
@@ -250,7 +251,7 @@ const sections = [
                     Usted podrá solicitar la revocación del consentimiento otorgado para el tratamiento de sus datos personales
                     mediante el correo electrónico:
                 </p>
-                <p><a href={'mailto:' + privacyContactEmail}>{privacyContactEmail}</a></p>
+                <p><a href={'mailto:' + privacyContactEmail} data-link="privacidad-email-link">{privacyContactEmail}</a></p>
                 <p>
                     La solicitud deberá identificar al titular, indicar el tratamiento respecto del cual desea revocar su
                     consentimiento y proporcionar la información necesaria para su atención.
@@ -275,7 +276,7 @@ const sections = [
                     de comunicaciones relacionadas con solicitudes anteriores o tratamientos para finalidades secundarias.
                 </p>
                 <p>Para ello, deberá enviar su solicitud al correo electrónico:</p>
-                <p><a href={'mailto:' + privacyContactEmail}>{privacyContactEmail}</a></p>
+                <p><a href={'mailto:' + privacyContactEmail} data-link="privacidad-email-link">{privacyContactEmail}</a></p>
                 <p>Compramos Casas atenderá estas solicitudes de conformidad con las disposiciones legales aplicables.</p>
             </>
         ),
@@ -330,9 +331,9 @@ const sections = [
                 </p>
                 <p>Asimismo, podrá utilizar los mecanismos de administración de privacidad ofrecidos por Google:</p>
                 <ul>
-                    <li>Política de Privacidad: <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy?hl=es</a></li>
-                    <li>Configuración de anuncios: <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">https://myadcenter.google.com/</a></li>
-                    <li>Complemento de inhabilitación de Google Analytics: <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">https://tools.google.com/dlpage/gaoptout</a></li>
+                    <li>Política de Privacidad: <a href="https://policies.google.com/privacy?hl=es" data-link="privacidad-google-privacy-link" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy?hl=es</a></li>
+                    <li>Configuración de anuncios: <a href="https://myadcenter.google.com/" data-link="privacidad-google-ads-link" target="_blank" rel="noopener noreferrer">https://myadcenter.google.com/</a></li>
+                    <li>Complemento de inhabilitación de Google Analytics: <a href="https://tools.google.com/dlpage/gaoptout" data-link="privacidad-google-analytics-link" target="_blank" rel="noopener noreferrer">https://tools.google.com/dlpage/gaoptout</a></li>
                 </ul>
                 <p>
                     La restricción de determinadas tecnologías puede afectar algunas funcionalidades complementarias del sitio, sin
@@ -374,7 +375,7 @@ const sections = [
                     de datos personales.
                 </p>
                 <p>La versión vigente estará disponible permanentemente en:</p>
-                <p><a href={siteOrigin + privacyNoticePath}>{siteOrigin + privacyNoticePath}</a></p>
+                <p><a href={siteOrigin + privacyNoticePath} data-link="privacidad-privacidad-link">{siteOrigin + privacyNoticePath}</a></p>
                 <p>
                     Cuando las modificaciones impliquen nuevas finalidades o tratamientos que requieran consentimiento adicional,
                     se informará al titular y se solicitará dicho consentimiento conforme a la legislación aplicable.
@@ -394,8 +395,8 @@ const sections = [
                 <p><strong>Responsable:</strong> Pro Consultores.</p>
                 <p><strong>Nombre comercial:</strong> Compramos Casas.</p>
                 <p><strong>Domicilio:</strong> {privacyAddress}.</p>
-                <p><strong>Correo electrónico:</strong> <a href={'mailto:' + privacyContactEmail}>{privacyContactEmail}</a>.</p>
-                <p><strong>Sitio web:</strong> <a href={siteOrigin + '/'}>{siteOrigin}/</a>.</p>
+                <p><strong>Correo electrónico:</strong> <a href={'mailto:' + privacyContactEmail} data-link="privacidad-email-link">{privacyContactEmail}</a>.</p>
+                <p><strong>Sitio web:</strong> <a href={siteOrigin + '/'} data-link="privacidad-home-link">{siteOrigin}/</a>.</p>
             </>
         ),
     },
@@ -404,12 +405,10 @@ const sections = [
 export default function PrivacyPage() {
     return (
         <main className={`${styles.page} ${styles.legalPage}`} aria-labelledby="privacy-title">
-            {/* Al aprobar el aviso, definir la fecha, quitar el noindex y añadir la URL al sitemap. */}
             <TitleSEO
                 title="Aviso de Privacidad | Compramos Casas"
                 description="Conoce cómo Compramos Casas y Pro Consultores recopilan, utilizan y protegen tus datos personales, así como los mecanismos para ejercer tus derechos ARCO."
                 canonical={siteOrigin + privacyNoticePath}
-                metaNoIndex={true}
             />
 
             <div className={styles.legalContainer}>
@@ -432,7 +431,7 @@ export default function PrivacyPage() {
                     <p id="privacy-index-title">Índice de contenidos</p>
                     <ol>
                         {sections.map(({ id, title, indexLabel }) => (
-                            <li key={id}><a href={`#${id}`}>{indexLabel ?? title}</a></li>
+                            <li key={id}><a href={`#${id}`} data-link={`privacidad-${id}-link`}>{indexLabel ?? title}</a></li>
                         ))}
                     </ol>
                 </nav>

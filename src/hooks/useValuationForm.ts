@@ -171,7 +171,12 @@ export function useValuationForm() {
         setIsSubmitting(true);
         try {
             await sendValuation(payload);
-            // Integrar formulario_enviado aquí, después de la confirmación del backend y sin datos personales.
+            try {
+                window.dataLayer = window.dataLayer ?? [];
+                window.dataLayer.push({ event: 'formulario_enviado' });
+            } catch {
+                // El estado del envío depende de la respuesta del backend.
+            }
             setFields(initialFields);
             setErrors({});
             setStatus({ type: 'success', message: 'Tu solicitud fue enviada correctamente. Un asesor se pondrá en contacto contigo.' });

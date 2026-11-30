@@ -85,7 +85,7 @@ export const ValuationForm = () => {
                 ))}
             </div>
 
-            <button type="submit" className={styles.submit} disabled={isSubmitting}>
+            <button type="submit" data-cta="home-formulario-btn" className={styles.submit} disabled={isSubmitting}>
                 {isSubmitting ? 'Enviando solicitud…' : 'Solicitar mi valuación'}
                 <IconFlechaDer />
             </button>

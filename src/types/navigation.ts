@@ -6,6 +6,4 @@ export interface NavItem {
     to: string;
     label: string;
     title?: string;
-    dataLink?: string;
-    dataCta?: string;
 }

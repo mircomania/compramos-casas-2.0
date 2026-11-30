@@ -19,6 +19,7 @@ const testimonials = [
         name: 'Familia Rodríguez Hernández',
         description: 'Venta de propiedad intestada en Iztapalapa.',
         videoTitle: 'la entrevista del caso de casa invadida',
+        videoId: 'invadida',
         poster: occupiedPoster,
         webm: occupiedWebm,
         mp4: occupiedMp4,
@@ -29,6 +30,7 @@ const testimonials = [
         name: 'Ing. Miguel Ángel Garza',
         description: 'Liquidación de crédito bancario en San Nicolás.',
         videoTitle: 'la entrevista del caso de adeudo',
+        videoId: 'adeudo',
         poster: debtPoster,
         webm: debtWebm,
         mp4: debtMp4,
@@ -39,6 +41,7 @@ const testimonials = [
         name: 'Patricia & Roberto Morales',
         description: 'Venta remota de casa vandalizada en Jalisco.',
         videoTitle: 'la entrevista del caso de casa vandalizada',
+        videoId: 'vandalizada',
         poster: vandalizedPoster,
         webm: vandalizedWebm,
         mp4: vandalizedMp4,
@@ -55,9 +58,9 @@ export const SectionHp4 = () => (
             </header>
 
             <div className={styles.cards}>
-                {testimonials.map(({ location, quote, name, description, videoTitle, poster, webm, mp4 }) => (
+                {testimonials.map(({ location, quote, name, description, videoTitle, videoId, poster, webm, mp4 }) => (
                     <article key={name} className={styles.card}>
-                        <VideoPlayer title={videoTitle} poster={poster} webm={webm} mp4={mp4} className={styles.video}>
+                        <VideoPlayer dataCta={`home-video-${videoId}-btn`} title={videoTitle} poster={poster} webm={webm} mp4={mp4} className={styles.video}>
                             <p className={styles.location}>{location}</p>
                         </VideoPlayer>
                         <div className={styles.content}>

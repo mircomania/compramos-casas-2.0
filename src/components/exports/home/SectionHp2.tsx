@@ -77,7 +77,7 @@ export const SectionHp2 = () => (
                 ))}
             </ol>
 
-            <VideoPlayer title="el video del proceso de compra" poster={processPoster} webm={processWebm} mp4={processMp4} className={styles.video}>
+            <VideoPlayer dataCta="home-video-proceso-btn" title="el video del proceso de compra" poster={processPoster} webm={processWebm} mp4={processMp4} className={styles.video}>
                 <div className={styles.caption}>
                     <p className={styles.videoLabel}>
                         <IconPlay /> Video Explicativo Oficial · 2 min 11 seg

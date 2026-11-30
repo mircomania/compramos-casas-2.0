@@ -72,7 +72,7 @@ export const SectionHp3 = () => (
                     <span className="home-card-icon"><IconCuadroPregunta /></span>
                     <h3>¿Tu situación no está en la lista?</h3>
                     <p>Cada inmueble es único. Nuestro equipo de abogados inmobiliarios revisa escrituras, contratos privados y recibos fiscales sin ningún costo para ti.</p>
-                    <SmartLink to="/#formulario-valoracion" className={styles.action}>
+                    <SmartLink to="/#formulario-valoracion" dataCta="home-valuador-btn" className={styles.action}>
                         <IconTelefono /> Hablar con un Valuador Legal
                     </SmartLink>
                 </article>
@@ -89,6 +89,7 @@ export const SectionHp3 = () => (
                     </ul>
                 </div>
                 <VideoPlayer
+                    dataCta="home-video-tipos-btn"
                     title="la guía visual de propiedades"
                     poster={typesPoster}
                     webm={typesWebm}

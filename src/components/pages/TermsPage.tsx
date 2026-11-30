@@ -14,7 +14,7 @@ const sections = [
         title: 'Objeto',
         content: (
             <p>
-                Los presentes términos y condiciones regulan el uso del sitio web <Link to="/">{siteOrigin}/</Link>, en adelante el “Sitio”, así como las solicitudes de información y evaluación de inmuebles realizadas a través de sus formularios. Para efectos de este documento, “Compramos Casas” identifica comercialmente al Sitio y sus servicios.
+                Los presentes términos y condiciones regulan el uso del sitio web <Link to="/" data-link="terminos-home-link">{siteOrigin}/</Link>, en adelante el “Sitio”, así como las solicitudes de información y evaluación de inmuebles realizadas a través de sus formularios. Para efectos de este documento, “Compramos Casas” identifica comercialmente al Sitio y sus servicios.
             </p>
         ),
     },
@@ -149,7 +149,7 @@ const sections = [
         title: 'Privacidad y comunicaciones',
         content: (
             <p>
-                El tratamiento de la información proporcionada mediante el Sitio se regirá por el Aviso de Privacidad disponible en <Link to={privacyNoticePath}>{siteOrigin + privacyNoticePath}</Link>. Al solicitar atención, el usuario pide recibir las comunicaciones necesarias para responder su consulta y dar seguimiento a su solicitud. Las comunicaciones publicitarias adicionales se sujetarán al Aviso de Privacidad y a los consentimientos que correspondan. La aceptación de estos términos no sustituye los consentimientos específicos exigidos por la legislación aplicable.
+                El tratamiento de la información proporcionada mediante el Sitio se regirá por el Aviso de Privacidad disponible en <Link to={privacyNoticePath} data-link="terminos-privacidad-link">{siteOrigin + privacyNoticePath}</Link>. Al solicitar atención, el usuario pide recibir las comunicaciones necesarias para responder su consulta y dar seguimiento a su solicitud. Las comunicaciones publicitarias adicionales se sujetarán al Aviso de Privacidad y a los consentimientos que correspondan. La aceptación de estos términos no sustituye los consentimientos específicos exigidos por la legislación aplicable.
             </p>
         ),
     },
@@ -219,12 +219,10 @@ const sections = [
 export default function TermsPage() {
     return (
         <main className={`${styles.page} ${styles.legalPage}`} aria-labelledby="terms-title">
-            {/* Al aprobar la publicación, quitar el noindex y añadir la URL al sitemap. */}
             <TitleSEO
                 title="Términos y Condiciones | Compramos Casas"
                 description="Conoce los términos y condiciones de uso del sitio web y los servicios de compra directa de inmuebles de Compramos Casas."
                 canonical={siteOrigin + '/terminos-servicios'}
-                metaNoIndex={true}
             />
 
             <div className={styles.legalContainer}>
@@ -245,7 +243,7 @@ export default function TermsPage() {
                     <p id="terms-index-title">Índice de contenidos</p>
                     <ol>
                         {sections.map(({ id, title }) => (
-                            <li key={id}><a href={`#${id}`}>{title}</a></li>
+                            <li key={id}><a href={`#${id}`} data-link={`terminos-${id}-link`}>{title}</a></li>
                         ))}
                     </ol>
                 </nav>
