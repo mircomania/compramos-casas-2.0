@@ -4,7 +4,7 @@ import IconCuadroDialogo from '../../assets/images/icons/cuadro-dialogo';
 import IconFlechaDer from '../../assets/images/icons/flecha-der';
 import IconManoCasa from '../../assets/images/icons/mano-casa';
 import IconUsuario from '../../assets/images/icons/usuario';
-import { useValuationForm, valuationOptions } from '../../hooks/useValuationForm';
+import { propertyOptions, situationOptions, useValuationForm } from '../../hooks/useValuationForm';
 import styles from '../../styles/modules/form/valuationForm.module.css';
 
 const textFields = [
@@ -14,8 +14,8 @@ const textFields = [
 ] as const;
 
 const selectFields = [
-    { name: 'property', label: 'Tipo de Propiedad' },
-    { name: 'situation', label: 'Tipo de Situación' },
+    { name: 'property', label: 'Tipo de Propiedad', options: propertyOptions },
+    { name: 'situation', label: 'Tipo de Situación', options: situationOptions },
 ] as const;
 
 export const ValuationForm = () => {
@@ -61,7 +61,7 @@ export const ValuationForm = () => {
                     </div>
                 ))}
 
-                {selectFields.map(({ name, label }) => (
+                {selectFields.map(({ name, label, options }) => (
                     <div key={name} className={styles.field}>
                         <label htmlFor={`valuation-${name}`}>{label}</label>
                         <div className={`${styles.control} ${styles.select}`}>
@@ -77,7 +77,7 @@ export const ValuationForm = () => {
                                 aria-describedby={errors[name] ? `valuation-${name}-error` : undefined}
                             >
                                 <option value="" disabled>Selecciona una opción</option>
-                                {valuationOptions.map((option) => <option key={option}>{option}</option>)}
+                                {options.map((option) => <option key={option}>{option}</option>)}
                             </select>
                         </div>
                         {errors[name] && <p id={`valuation-${name}-error`} className={styles.error}>{errors[name]}</p>}

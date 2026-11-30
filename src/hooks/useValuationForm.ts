@@ -25,7 +25,8 @@ type FormStatus = { type: 'error' | 'success'; message: string };
 
 let memoryAttribution: StoredAttribution | undefined;
 
-export const valuationOptions = ['Opción 1', 'Opción 2', 'Opción 3', 'Opción 4', 'Opción 5'];
+export const propertyOptions = ['Casa', 'Departamento', 'Oficina', 'Terreno', 'Bodega'];
+export const situationOptions = ['Invadida', 'Hipoteca', 'Vandalizada', 'Abandonada', 'Intestada'];
 
 function isCurrentAttribution(value: unknown): value is StoredAttribution {
     if (!value || typeof value !== 'object') return false;
@@ -156,8 +157,8 @@ export function useValuationForm() {
         else if ([...name].length > 150) nextErrors.name = 'El nombre debe tener 150 caracteres como máximo.';
         if (phone.length !== 10) nextErrors.phone = 'Escribe un número mexicano de 10 dígitos.';
         if ([...email].length > 254 || !emailPattern.test(email)) nextErrors.email = 'Escribe un correo electrónico válido.';
-        if (!valuationOptions.includes(fields.property)) nextErrors.property = 'Selecciona un tipo de propiedad.';
-        if (!valuationOptions.includes(fields.situation)) nextErrors.situation = 'Selecciona un tipo de situación.';
+        if (!propertyOptions.includes(fields.property)) nextErrors.property = 'Selecciona un tipo de propiedad.';
+        if (!situationOptions.includes(fields.situation)) nextErrors.situation = 'Selecciona un tipo de situación.';
 
         setErrors(nextErrors);
         if (Object.keys(nextErrors).length) {

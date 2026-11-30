@@ -42,7 +42,8 @@ const invalid = { success: false, message: 'Los datos del formulario no son vál
 const integrationError = { success: false, message: 'Hubo un problema al procesar el formulario.' };
 const requiredFields = ['name', 'phone', 'email', 'property', 'situation'];
 const utmFields = ['utmSource', 'utmMedium', 'utmCampaign'];
-const options = ['Opción 1', 'Opción 2', 'Opción 3', 'Opción 4', 'Opción 5'];
+const propertyOptions = ['Casa', 'Departamento', 'Oficina', 'Terreno', 'Bodega'];
+const situationOptions = ['Invadida', 'Hipoteca', 'Vandalizada', 'Abandonada', 'Intestada'];
 const emailPattern = /^[^\s@\p{Cc}]+@[^\s@\p{Cc}]+\.[^\s@\p{Cc}]+$/u;
 const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 
@@ -64,7 +65,7 @@ function validateForm(data) {
         !name || !fits(name, 150) ||
         phone.length !== 10 || !/^[0-9]{10}$/.test(phone) ||
         !fits(email, 254) || !emailPattern.test(email) ||
-        !options.includes(property) || !options.includes(situation) ||
+        !propertyOptions.includes(property) || !situationOptions.includes(situation) ||
         Object.values(utm).some((value) => !fits(value, 255))
     ) return null;
 
