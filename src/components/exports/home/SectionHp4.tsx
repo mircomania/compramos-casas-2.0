@@ -52,7 +52,9 @@ export const SectionHp4 = () => (
     <section id="testimonios" className="home-section" aria-labelledby="testimonials-title" tabIndex={-1}>
         <div className="home-container">
             <header className="home-intro">
-                <p className="home-eyebrow"><IconCheckNaranja /> Testimonios en video</p>
+                <p className="home-eyebrow">
+                    <IconCheckNaranja /> Testimonios en video
+                </p>
                 <h2 id="testimonials-title">Historias Reales de Familias que Vendieron con Éxito</h2>
                 <p>Conoce cómo resolvimos situaciones complejas directamente con sus protagonistas frente al Notario.</p>
             </header>
@@ -60,12 +62,23 @@ export const SectionHp4 = () => (
             <div className={styles.cards}>
                 {testimonials.map(({ location, quote, name, description, videoTitle, videoId, poster, webm, mp4 }) => (
                     <article key={name} className={styles.card}>
-                        <VideoPlayer dataCta={`home-video-${videoId}-btn`} title={videoTitle} poster={poster} webm={webm} mp4={mp4} className={styles.video}>
+                        <VideoPlayer
+                            dataCta={`home-video-${videoId}-btn`}
+                            title={videoTitle}
+                            poster={poster}
+                            webm={webm}
+                            mp4={mp4}
+                            className={styles.video}
+                        >
                             <p className={styles.location}>{location}</p>
                         </VideoPlayer>
                         <div className={styles.content}>
-                            <p className={styles.stars} aria-hidden="true">☆☆☆☆☆</p>
-                            <blockquote><p>“{quote}”</p></blockquote>
+                            <p className={styles.stars} aria-hidden="true">
+                                ★★★★★
+                            </p>
+                            <blockquote>
+                                <p>“{quote}”</p>
+                            </blockquote>
                             <div className={styles.attribution}>
                                 <h3>{name}</h3>
                                 <p>{description}</p>
