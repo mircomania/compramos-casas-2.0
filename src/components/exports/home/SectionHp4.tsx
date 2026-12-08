@@ -15,9 +15,9 @@ import { VideoPlayer } from '../../common/VideoPlayer';
 const testimonials = [
     {
         location: 'CDMX • Notaría 142',
-        quote: 'Teníamos 4 años batallando con el juicio de la casa de mis padres. CompramosCasas absorbió los gastos de notaría y en 7 días teníamos la transferencia bancaria lista.',
-        name: 'Familia Rodríguez Hernández',
-        description: 'Venta de propiedad intestada en Iztapalapa.',
+        quote: 'Encontré en Compramos Casas el apoyo y la asesoría que necesitaba para resolver una situación complicada con mi propiedad. Durante todo el proceso estuvieron pendientes de mí, me mantuvieron informado y nunca me dejaron solo. Hoy mi situación está resuelta.',
+        name: 'Miguel Alejandro',
+        description: 'Solución a una situación inmobiliaria complicada.',
         videoTitle: 'la entrevista del caso de casa invadida',
         videoId: 'invadida',
         poster: occupiedPoster,
@@ -26,9 +26,9 @@ const testimonials = [
     },
     {
         location: 'Monterrey • Notaría 88',
-        quote: 'El banco amenazaba con rematar mi casa por falta de pago tras perder mi empleo. Ellos liquidaron mi hipoteca bancaria completa y salí con liquidez en mano.',
-        name: 'Ing. Miguel Ángel Garza',
-        description: 'Liquidación de crédito bancario en San Nicolás.',
+        quote: 'Tenía una casa deshabitada y los adeudos seguían acumulándose. Pensé que tendría que invertir mucho dinero para poder venderla, pero al conocer Compramos Casas encontré una solución. Me acompañaron durante todo el proceso y me quitaron un gran peso de encima.',
+        name: 'Martha Gutiérrez',
+        description: 'Venta de propiedad deshabitada con adeudos.',
         videoTitle: 'la entrevista del caso de adeudo',
         videoId: 'adeudo',
         poster: debtPoster,
@@ -37,9 +37,9 @@ const testimonials = [
     },
     {
         location: 'Guadalajara • Notaría 21',
-        quote: 'Nos mudamos a Texas y la casa en Tlajomulco fue desvalijada dos veces. Nos daba pánico ir. Hicimos todo con CompramosCasas de manera remota y segura.',
-        name: 'Patricia & Roberto Morales',
-        description: 'Venta remota de casa vandalizada en Jalisco.',
+        quote: 'Mi casa estaba muy dañada y no quería invertir en remodelaciones para poder venderla. Al conocer Compramos Casas encontré una alternativa y recibí asesoría y acompañamiento durante todo el proceso. Siempre estuvieron pendientes de mí y me brindaron la confianza que necesitaba.',
+        name: 'Elsa Escobedo',
+        description: 'Venta de propiedad dañada sin remodelaciones.',
         videoTitle: 'la entrevista del caso de casa vandalizada',
         videoId: 'vandalizada',
         poster: vandalizedPoster,
